@@ -12,15 +12,15 @@
 
   3. Bar Chart — Survival Rate by Sex
 
-  4. Bar Chart — Survival Rate by Passenger Class (`survival_by_class.png`)
+  4. Bar Chart — Survival Rate by Passenger Class (`Code_Generated_Image.png`)
 
   5. Box Plot — Ticket Fare Spread and Outliers by Passenger Class
 
-  6. Correlation Heatmap — Numerical Features (`correlation_heatmap.png`)
+  6. Correlation Heatmap — Numerical Features (`Code_Generated_Image (1).png`)
 
 * Calculated exact survival rates using `groupby()` for `sex`, `class`, and `embark_town`.
 
-* Saved 2 standalone PNG chart images directly inside this folder: `survival_by_class.png` and `correlation_heatmap.png`.
+* Saved 2 standalone PNG chart images directly inside this folder: `Code_Generated_Image.png` and `Code_Generated_Image (1).png`.
 
 ## 5 Data-Backed Insights
 
