@@ -1,0 +1,254 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Week 1 \u2014 Task 01: Setup Your ML Workspace (Colab, Kaggle, VS Code, GitHub)\n",
+        "\n",
+        "**Program:** MRS Machine Learning Internship (Batch 1)  \n",
+        "**Intern:** Dip Kiran Limbu (`MRS-2612-0014`)  \n",
+        "**Instructor:** Muhammad Ramzan\n",
+        "\n",
+        "This notebook loads the built-in Seaborn Titanic dataset and inspects it using `shape`, `head()`, `info()`, and `describe()`."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "import pandas as pd\n",
+        "import seaborn as sns\n",
+        "\n",
+        "df = sns.load_dataset('titanic')  # built-in dataset\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## 1. Dataset Shape (`df.shape`)\n"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 2,
+      "metadata": {},
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "(891, 15)\n"
+          ]
+        }
+      ],
+      "source": [
+        "print(df.shape)  # rows, columns\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "**Observation:** The Titanic dataset contains **891 rows** (passengers) and **15 columns** (features such as survival status, passenger class, sex, age, fare, and embarkation details).\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## 2. First Five Rows (`df.head()`)\n"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 3,
+      "metadata": {},
+      "outputs": [
+        {
+          "data": {
+            "text/plain": [
+              "   survived  pclass     sex   age  sibsp  parch     fare embarked  class    who  adult_male deck  embark_town alive  alone\n",
+              "0         0       3    male  22.0      1      0   7.2500        S  Third    man        True  NaN  Southampton    no  False\n",
+              "1         1       1  female  38.0      1      0  71.2833        C  First  woman       False    C    Cherbourg   yes  False\n",
+              "2         1       3  female  26.0      0      0   7.9250        S  Third  woman       False  NaN  Southampton   yes   True\n",
+              "3         1       1  female  35.0      1      0  53.1000        S  First  woman       False    C  Southampton   yes  False\n",
+              "4         0       3    male  35.0      0      0   8.0500        S  Third    man        True  NaN  Southampton    no   True\n"
+            ]
+          },
+          "execution_count": 3,
+          "metadata": {},
+          "output_type": "execute_result"
+        }
+      ],
+      "source": [
+        "df.head()  # first 5 rows\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "**Observation:** The preview shows numeric columns (`survived`, `pclass`, `age`, `sibsp`, `parch`, `fare`), categorical/text columns (`sex`, `embarked`, `class`, `who`, `deck`, `embark_town`, `alive`), and boolean flags (`adult_male`, `alone`). Some columns are redundant representations (e.g., `survived` and `alive`).\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## 3. Dataset Info (`df.info()`)\n"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 4,
+      "metadata": {},
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "<class 'pandas.core.frame.DataFrame'>\n",
+            "RangeIndex: 891 entries, 0 to 890\n",
+            "Data columns (total 15 columns):\n",
+            " #   Column       Non-Null Count  Dtype   \n",
+            "---  ------       --------------  -----   \n",
+            " 0   survived     891 non-null    int64   \n",
+            " 1   pclass       891 non-null    int64   \n",
+            " 2   sex          891 non-null    object  \n",
+            " 3   age          714 non-null    float64 \n",
+            " 4   sibsp        891 non-null    int64   \n",
+            " 5   parch        891 non-null    int64   \n",
+            " 6   fare         891 non-null    float64 \n",
+            " 7   embarked     889 non-null    object  \n",
+            " 8   class        891 non-null    category\n",
+            " 9   who          891 non-null    object  \n",
+            " 10  adult_male   891 non-null    bool    \n",
+            " 11  deck         203 non-null    category\n",
+            " 12  embark_town  889 non-null    object  \n",
+            " 13  alive        891 non-null    object  \n",
+            " 14  alone        891 non-null    bool    \n",
+            "dtypes: bool(2), category(2), float64(2), int64(4), object(5)\n",
+            "memory usage: 80.7+ KB\n"
+          ]
+        }
+      ],
+      "source": [
+        "df.info()  # column types + missing values\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "**Observation:** Out of 15 columns, 11 are complete (891 non-null entries), while 4 columns have missing values: `age` (714 non-null), `embarked` (889 non-null), `deck` (203 non-null), and `embark_town` (889 non-null). Over 77% of `deck` entries are missing.\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## 4. Summary Statistics (`df.describe()`)\n"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 5,
+      "metadata": {},
+      "outputs": [
+        {
+          "data": {
+            "text/plain": [
+              "         survived      pclass         age       sibsp       parch        fare\n",
+              "count  891.000000  891.000000  714.000000  891.000000  891.000000  891.000000\n",
+              "mean     0.383838    2.308642   29.699118    0.523008    0.381594   32.204208\n",
+              "std      0.486592    0.836071   14.526497    1.102743    0.806057   49.693429\n",
+              "min      0.000000    1.000000    0.420000    0.000000    0.000000    0.000000\n",
+              "25%      0.000000    2.000000   20.125000    0.000000    0.000000    7.910400\n",
+              "50%      0.000000    3.000000   28.000000    0.000000    0.000000   14.454200\n",
+              "75%      1.000000    3.000000   38.000000    1.000000    0.000000   31.000000\n",
+              "max      1.000000    3.000000   80.000000    8.000000    6.000000  512.329200\n"
+            ]
+          },
+          "execution_count": 5,
+          "metadata": {},
+          "output_type": "execute_result"
+        }
+      ],
+      "source": [
+        "df.describe()  # mean, min, max ...\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "**Observation:** Roughly **38.4%** of passengers survived (`survived` mean = 0.3838). Ages range from **0.42** to **80.0** years (mean **29.70**), and fares range from **0.00** to **512.33**, with a median (**14.45**) well below the mean (**32.20**), indicating a right-skewed distribution.\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## 5. Verification & Answers to Task Questions\n"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 6,
+      "metadata": {},
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Total passengers: 891\n",
+            "Columns with missing values:\n",
+            "  - age: 177 missing\n",
+            "  - embarked: 2 missing\n",
+            "  - deck: 688 missing\n",
+            "  - embark_town: 2 missing\n",
+            "Average age: 29.70 years (across 714 non-null records)\n",
+            "Average fare: 32.20\n"
+          ]
+        }
+      ],
+      "source": [
+        "missing = df.isna().sum()\n",
+        "print(f\"Total passengers: {len(df)}\")\n",
+        "print(\"Columns with missing values:\")\n",
+        "for col, cnt in missing[missing > 0].items():\n",
+        "    print(f\"  - {col}: {cnt} missing\")\n",
+        "print(f\"Average age: {df['age'].mean():.2f} years (across {df['age'].notna().sum()} non-null records)\")\n",
+        "print(f\"Average fare: {df['fare'].mean():.2f}\")\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "### Answers\n",
+        "- **How many passengers?** **891 passengers** (`df.shape` = `(891, 15)`).\n",
+        "- **Which columns have missing values?** `age` (**177** missing), `embarked` (**2** missing), `deck` (**688** missing), and `embark_town` (**2** missing).\n",
+        "- **What is the average age?** **29.70 years** (across 714 non-null records).\n",
+        "- **What is the average fare?** **32.20** (across all 891 passengers).\n"
+      ]
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "display_name": "Python 3",
+      "language": "python",
+      "name": "python3"
+    },
+    "language_info": {
+      "name": "python",
+      "version": "3.11.0"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}
