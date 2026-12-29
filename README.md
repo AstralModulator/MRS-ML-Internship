@@ -14,6 +14,7 @@ Repository for my coursework and weekly tasks in the **MRS (Muslim Revive Skills
 | Week 1 | [`W01-T02_EDA`](./W01-T02_EDA) | Exploratory Data Analysis (EDA) with Charts | Completed |
 | Week 2 | [`W02-T01_Cleaning`](./W02-T01_Cleaning) | Data Cleaning: Missing Values, Duplicates and Outliers | Completed |
 | Week 2 | [`W02-T02_Features`](./W02-T02_Features) | Feature Engineering and Your First Baseline Model | Completed |
+| Week 3 | [`W03-T01_LinearRegression`](./W03-T01_LinearRegression) | Linear Regression: Predicting Numbers | Completed |
 
 ## Workflow
 Each task lives in its own folder with:
